@@ -45,7 +45,8 @@ releases :=                        \
 	$(dist_dir)/cheat-netbsd-amd64  \
 	$(dist_dir)/cheat-openbsd-amd64  \
 	$(dist_dir)/cheat-solaris-amd64  \
-	$(dist_dir)/cheat-windows-amd64.exe
+	$(dist_dir)/cheat-windows-amd64.exe \
+	$(dist_dir)/cheat-windows-arm64.exe
 
 ## build: build an executable for your architecture
 .PHONY: build
@@ -117,6 +118,11 @@ $(dist_dir)/cheat-solaris-amd64:
 # cheat-windows-amd64
 $(dist_dir)/cheat-windows-amd64.exe:
 	GOARCH=amd64 GOOS=windows \
+	$(GO) build $(BUILD_FLAGS) -o $@ $(cmd_dir) && $(ZIP) $@.zip $@ -j
+
+# cheat-windows-arm64
+$(dist_dir)/cheat-windows-arm64.exe:
+	GOARCH=arm64 GOOS=windows \
 	$(GO) build $(BUILD_FLAGS) -o $@ $(cmd_dir) && $(ZIP) $@.zip $@ -j
 
 # ./dist
